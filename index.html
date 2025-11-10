@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deki | Digital Wallet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #111, #1b1b1b);
+            color: #cac6c6;
+            overflow-x: hidden;
+        }
+
+        header {
+            width: 100%;
+            padding: 25px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            z-index: 10;
+            background: #ffee00;
+            /* gris entre oscuro y claro */
+            backdrop-filter: blur(10px);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #5a5a59;
+            /* gris entre oscuro y claro */
+            letter-spacing: 2px;
+            animation: none;
+        }
+
+        header nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: #656b75;
+            /* gris entre oscuro y claro */
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        header nav a:hover {
+            color: #0b0e0d;
+        }
+
+        section {
+            padding: 120px 60px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero {
+            background: url('https://images.unsplash.com/photo-1628830939430-56b7e7b8a3cc?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            position: relative;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgb(255, 255, 255);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            animation: fadeInUp 1.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            color: #1c1d1d;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #020101;
+            line-height: 1.7;
+        }
+
+        .btn {
+            margin-top: 30px;
+            background: #d8db13;
+            color: #ffffff;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,255,204,0.4);
+        }
+
+        /* --- NUEVO ESTILO PARA RECTANGULO AMARILLO Y SECCIONES BLANCAS --- */
+        #about, #privacy, #contact {
+            background: #ffffff;
+            color: #111;
+            padding: 60px;
+            min-height: unset;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+        }
+
+        #privacy {
+            background: #ffe600;
+            /* amarillo */
+            color: #111;
+            border-radius: 16px 16px 0 0;
+            margin-bottom: 0;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+        }
+
+        #privacy .section-title,
+        #privacy .section-content {
+            color: #111;
+        }
+
+        /* Palabra PayPal azul mar */
+        .paypal-blue {
+            color: #0070ba;
+            font-weight: bold;
+        }
+
+        .section-title {
+            font-size: 2.4rem;
+            color: #00ffcc;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: fadeInUp 1.4s ease;
+        }
+
+        .section-content {
+            max-width: 800px;
+            font-size: 1.1rem;
+            color: #000000;
+            line-height: 1.8;
+            animation: fadeInUp 1.6s ease;
+        }
+
+        #about .section-title,
+        #about .section-content,
+        #contact .section-title,
+        #contact .section-content {
+            color: #111;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            font-size: 0.9rem;
+            background: #0b0b0b;
+            color: #ffffff;
+        }
+
+        footer a {
+            color: #00ffcc;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Deki</h1>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#privacy">Privacy</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>The Future of Digital Payments</h2>
+            <p>
+                Deki is a modern digital wallet under development — designed to make your financial transactions faster, simpler, and more secure.  
+                Built with innovation, transparency, and technology at its core.
+            </p>
+            <button class="btn" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Learn More</button>
+        </div>
+    </section>
+
+    <section id="about">
+        <h3 class="section-title">About Deki</h3>
+        <p class="section-content">
+         Deki is a cutting-edge financial technology project developed in Colombia, designed to provide users with seamless, secure, and transparent transactions using <span class="paypal-blue">PayPal</span>.
+         Although currently under development, Deki is being built to meet international financial standards and data protection regulations.
+         Our mission is to provide a reliable platform for everyone to manage and send digital payments globally.
+        </p>
+    </section>
+
+    <section id="privacy">
+        <h3 class="section-title">Privacy & Legal Notice</h3>
+        <p class="section-content">
+         Deki values ​​privacy and security. We will not collect or store personal information without your consent.
+         All future services will comply with strict data protection laws, in accordance with Colombian and international financial regulations.
+         As a work in progress, this website represents Deki's commitment to creating a safe, transparent, and legal environment for its users.
+        </p>
+    </section>
+
+    <section id="contact">
+        <h3 class="section-title">Contact</h3>
+        <p class="section-content">
+            For any inquiries regarding partnerships, technical questions, or <span class="paypal-blue">PayPal</span> business verification, please contact us directly at:  
+            <br><br>
+            📧 <a href="mailto:dekicolsas@gmail.com">dekicolsas@gmail.com</a>  
+            <br><br>
+        </p>
+    </section>
+
+    <footer>
+        © 2025 Deki. All rights reserved. | Based in Colombia  
+    </footer>
+
+</body>
+</html>
